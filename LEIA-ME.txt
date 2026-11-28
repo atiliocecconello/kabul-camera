@@ -1,2 +1,4 @@
-KABUL RC15 — Universal Camera Experience
+KABUL RC15.1 — Universal Camera Experience
 Substitua os arquivos da publicação GitHub Pages. Preserve o mesmo endereço para manter favoritos locais.
+
+Correção: remove limite global de 48vh do vídeo da câmera, mantendo o enquadramento centralizado.
