@@ -1,4 +1,2 @@
-KABUL — Legacy Edition — RC5
-Publique todos os arquivos na raiz do GitHub Pages.
-Testes automatizados: sintaxe JS, navegação, importação, recorte 9:16 e montagem em Chromium com HTML injetado.
-Pendentes: testes em dispositivos reais, câmera, PWA offline, compartilhamento, todos os filtros, montagem livre e ofuscação. Rolos ficam na sessão. Exportação de carrossel solicita downloads individuais.
+KABUL — Legacy Edition RC8
+Publique todos os arquivos na raiz. A primeira migração da RC7 pode exigir fechar todas as janelas ou reinstalar. Próximas versões devem alterar a constante C do sw.js e a versão exibida. Atualizações são aceitas na tela inicial; fotos e rolos em memória podem ser perdidos ao reiniciar. Favoritos e preferências locais não são apagados pelo atualizador. Testes reais iOS/Android pendentes. Código não ofuscado.
