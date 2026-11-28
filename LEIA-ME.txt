@@ -1,4 +1,4 @@
-KABUL PHOTO — Legacy Edition — RC1
+KABUL — Legacy Edition — RC4
 Publique todos os arquivos na raiz do GitHub Pages.
 Testes automatizados: sintaxe JS, navegação, importação, recorte 9:16 e montagem em Chromium com HTML injetado.
 Pendentes: testes em dispositivos reais, câmera, PWA offline, compartilhamento, todos os filtros, montagem livre e ofuscação. Rolos ficam na sessão. Exportação de carrossel solicita downloads individuais.
