@@ -1,4 +1,1 @@
-KABUL — Legacy Edition RC8
-Publique todos os arquivos na raiz. A primeira migração da RC7 pode exigir fechar todas as janelas ou reinstalar. Próximas versões devem alterar a constante C do sw.js e a versão exibida. Atualizações são aceitas na tela inicial; fotos e rolos em memória podem ser perdidos ao reiniciar. Favoritos e preferências locais não são apagados pelo atualizador. Testes reais iOS/Android pendentes. Código não ofuscado.
-
-RC9: nova interface, miniaturas renderizadas localmente, categorias horizontais, abertura inicial e transições. Teste em iOS/Android pendente.
+KABUL RC10 — publique os arquivos na raiz do GitHub Pages. Letras extra grandes, obturador sem texto e seis atalhos visuais para montagens. Modelos artísticos ainda simplificados. Teste no iOS e Android. Código público não ofuscado.
