@@ -1,2 +1,2 @@
-KABUL RC16.2 — Liquid Glass Edition
-Substitua os arquivos no mesmo GitHub Pages. Não limpe os dados locais. Salve fotos e rolos em andamento antes de atualizar. Rolo virtual disponível nas configurações da câmera.
+KABUL RC16.3 — Smart Install
+Substitua os arquivos no mesmo GitHub Pages. Não limpe os dados locais. Salve fotos e rolos em andamento antes de atualizar. Assistente de instalação visível no navegador e oculto no modo instalado.
