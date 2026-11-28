@@ -1,1 +1,1 @@
-KABUL RC11 — publique os arquivos na raiz do GitHub Pages. Salvar cópia, nome, JPEG/PNG, qualidade e destino via menu nativo quando disponível. Testar iOS e Android. Código público não ofuscado.
+KABUL RC12 — publique os arquivos na raiz do GitHub Pages. Salvar cópia, nome, JPEG/PNG, qualidade e destino via menu nativo quando disponível. Testar iOS e Android. Código público não ofuscado.
