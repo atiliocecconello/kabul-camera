@@ -1,4 +1,2 @@
-KABUL RC15.1 — Universal Camera Experience
-Substitua os arquivos da publicação GitHub Pages. Preserve o mesmo endereço para manter favoritos locais.
-
-Correção: remove limite global de 48vh do vídeo da câmera, mantendo o enquadramento centralizado.
+KABUL RC16 — Liquid Glass Edition
+Substitua os arquivos no mesmo GitHub Pages. Não limpe os dados locais. Salve fotos e rolos em andamento antes de atualizar. Rolo virtual disponível nas configurações da câmera.
