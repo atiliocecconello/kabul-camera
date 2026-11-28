@@ -1,2 +1,2 @@
-KABUL RC16 — Liquid Glass Edition
+KABUL RC16.1 — Liquid Glass Edition
 Substitua os arquivos no mesmo GitHub Pages. Não limpe os dados locais. Salve fotos e rolos em andamento antes de atualizar. Rolo virtual disponível nas configurações da câmera.

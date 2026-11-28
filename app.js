@@ -23,7 +23,7 @@ $('share').onclick=async()=>{if(!ready())return;const data=c.toDataURL('image/jp
 const facts={0:'Câmera de caixa afegã: fotografia e laboratório no mesmo equipamento.',1:'1841 — Calótipo: negativo em papel, com textura suave.',2:'1851 — Colódio úmido: emulsão preparada e revelada ainda úmida.',3:'Década de 1850 — Ferrótipo: imagem sobre chapa de ferro escurecida.',26:'1972 — SX-70: fotografia instantânea integral, revelada fora da câmera.',27:'Década de 1980 — Filme instantâneo 600: maior sensibilidade.',28:'Superia 400: filme negativo colorido versátil.',29:'Velvia 50: filme reversível de cores intensas.',30:'Pro 400H: negativo colorido para retratos.',31:'Acros 100: filme preto e branco de grão fino.',32:'Gold 200: negativo colorido de estética quente.',33:'Portra 400: negativo colorido voltado a retratos.',34:'Kodachrome 64: filme reversível clássico.',35:'Tri-X 400: preto e branco documental.',36:'Ektar 100: negativo colorido de grão fino.'};
 function info(){$('history').textContent=facts[$('preset').selectedIndex]||'Interpretação criativa de uma estética fotográfica ou cinematográfica.'}let animation=null;function reveal(){if(!ready())return;if(animation)animation.cancel();original=false;draw();if($('mode').value==='quick'){ $('status').textContent='Fotografia pronta.';return;}const duration=[20,26,27].includes($('preset').selectedIndex)?6500:3500;animation=c.animate([{filter:'brightness(2.8) contrast(.08)',opacity:.35},{filter:'brightness(1) contrast(1)',opacity:1}],{duration,easing:'ease-out'});$('status').textContent='Revelação simulada…';animation.onfinish=()=>{$('status').textContent='Fotografia revelada!';animation=null};}
 const oldChange=$('preset').onchange;$('preset').onchange=()=>{if(animation)animation.cancel();oldChange();info();if(source&&!live&&$('mode').value==='ritual')reveal()};$('develop').onclick=reveal;$('caption').oninput=()=>{original=false;draw()};$('preset').addEventListener('change',info);$('random').addEventListener('click',info);info();
-// RC16: responsive typography, existing preference retained without a manual selector.
+// RC16.1: responsive typography, existing preference retained without a manual selector.
 for(const id of ['font','fontSize','ink','pen','align','textY','angle','spacing','bold','italic'])$(id).addEventListener('input',()=>{ $('fontVal').value=$('fontSize').value;original=false;draw() });$('editBack').onclick=()=>{$('back').click();$('out').scrollIntoView({block:'center',behavior:'smooth'})};$('swap').onclick=$('new').onclick;
 
 function resetCrop(){rotation=0;flipped=false;for(const [id,val] of Object.entries({ratio:0,zoom:1,panX:50,panY:50}))$(id).value=val;}
@@ -106,7 +106,7 @@ const tool6=tool;tool=function(name){tool6(name);document.querySelectorAll('[dat
 const optic7=$('optic').oninput;$('optic').oninput=()=>{optic7();syncCamera7()};
 
 // Update lifecycle: only activate a new release after explicit approval.
-(()=>{const version='RC16', notice=$('updateNotice'), status=$('updateStatus');let reg, dismissed=false, applying=false, busy=false;
+(()=>{const version='RC16.1', notice=$('updateNotice'), status=$('updateStatus');let reg, dismissed=false, applying=false, busy=false;
 function offer(){if(reg?.waiting && !dismissed && screen==='home')notice.hidden=false;}
 function watch(w){if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed' && navigator.serviceWorker.controller){status.textContent='Nova atualização disponível.';offer();}});}
 async function check(manual=false){if(busy)return;busy=true;if(manual){dismissed=false;status.textContent='Verificando…';}try{if(!reg)throw Error('Atualização indisponível neste navegador.');await reg.update();if(reg.waiting){status.textContent='Nova atualização disponível.';offer();}else if(manual)status.textContent=reg.installing?'Preparando atualização…':'Você está usando a versão mais recente.';}catch(e){if(manual)status.textContent='Não foi possível verificar. Confira a conexão e tente novamente.';}finally{busy=false;}}
@@ -233,7 +233,7 @@ $('snap').onclick=()=>{if(busy||!video.videoWidth)return;busy=true;wake();let n=
 view();zoomButtons();
 })();
 
-// RC16: consolidate the analog entry into camera settings; retain all roll handlers.
+// RC16.1: consolidate the analog entry into camera settings; retain all roll handlers.
 $('settings').append(document.querySelector('footer'));
 $('roll16').onclick=()=>{showScreen('analogScreen');analogPage5(true);rollCount()};
 $('rollBack').onclick=()=>enterCamera3(false);
