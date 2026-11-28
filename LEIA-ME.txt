@@ -1,1 +1,1 @@
-KABUL RC12 — publique os arquivos na raiz do GitHub Pages. Salvar cópia, nome, JPEG/PNG, qualidade e destino via menu nativo quando disponível. Testar iOS e Android. Código público não ofuscado.
+KABUL RC13 — publique todos os arquivos na raiz do GitHub Pages. Nove filtros Cinema inspirados em filmes; marca-d’água opcional em Moldura, desativada por padrão. Testar iOS e Android. Código público não ofuscado.
