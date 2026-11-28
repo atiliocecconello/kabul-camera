@@ -1,1 +1,1 @@
-{"name": "KABUL PHOTO LAB", "short_name": "KABUL LAB", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#171715", "theme_color": "#171715", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
+{"name": "KABUL PHOTO", "short_name": "KABUL PHOTO", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#171715", "theme_color": "#171715", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
