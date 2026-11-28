@@ -1,1 +1,2 @@
-KABUL RC13 — publique todos os arquivos na raiz do GitHub Pages. Nove filtros Cinema inspirados em filmes; marca-d’água opcional em Moldura, desativada por padrão. Testar iOS e Android. Código público não ofuscado.
+KABUL RC14 — Collection Edition
+Substitua os arquivos da publicação GitHub Pages. Preserve o mesmo endereço para manter favoritos locais.
