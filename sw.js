@@ -1,4 +1,4 @@
-const C='kabul-v14-mobile-rc8';const ASSETS=['./','./index.html','./app.js','./manifest.webmanifest','./icon.png','./icon-192.png','./heritage.jpg','./heritage-mobile.jpg'];
+const C='kabul-v14-mobile-rc9';const ASSETS=['./','./index.html','./app.js','./manifest.webmanifest','./icon.png','./icon-192.png','./heritage.jpg','./heritage-mobile.jpg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(ASSETS.map(a=>new Request(a,{cache:'reload'}))))));
 self.addEventListener('message',e=>{if(e.data?.type==='SKIP_WAITING')self.skipWaiting();});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('kabul-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
