@@ -106,7 +106,7 @@ const tool6=tool;tool=function(name){tool6(name);document.querySelectorAll('[dat
 const optic7=$('optic').oninput;$('optic').oninput=()=>{optic7();syncCamera7()};
 
 // Update lifecycle: only activate a new release after explicit approval.
-(()=>{const version='RC15.2', notice=$('updateNotice'), status=$('updateStatus');let reg, dismissed=false, applying=false, busy=false;
+(()=>{const version='RC15.3', notice=$('updateNotice'), status=$('updateStatus');let reg, dismissed=false, applying=false, busy=false;
 function offer(){if(reg?.waiting && !dismissed && screen==='home')notice.hidden=false;}
 function watch(w){if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed' && navigator.serviceWorker.controller){status.textContent='Nova atualização disponível.';offer();}});}
 async function check(manual=false){if(busy)return;busy=true;if(manual){dismissed=false;status.textContent='Verificando…';}try{if(!reg)throw Error('Atualização indisponível neste navegador.');await reg.update();if(reg.waiting){status.textContent='Nova atualização disponível.';offer();}else if(manual)status.textContent=reg.installing?'Preparando atualização…':'Você está usando a versão mais recente.';}catch(e){if(manual)status.textContent='Não foi possível verificar. Confira a conexão e tente novamente.';}finally{busy=false;}}
@@ -194,12 +194,12 @@ const panel=$('captureScreen'), video=pv3, preview=$('cameraPreview');let full=t
 try{full=localStorage.getItem('kabul-camera-view')!=='classic';grid=localStorage.getItem('kabul-camera-grid')==='1'}catch{}
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 function wake(){panel.classList.remove('idle15');clearTimeout(idle);if(full&&screen==='captureScreen'&&$('formats15').hidden&&$('settingsPanel15').hidden)idle=setTimeout(()=>panel.classList.add('idle15'),5000)}
-function geometry152(w,h,sw,sh,r,z=1){
+function geometry152(w,h,sw,sh,r,z=1,immersive=false){
  if(!(w>0&&h>0&&sw>0&&sh>0))return null;
  r=r||sw/sh;let cw=Math.min(sw,sh*r)/z,ch=cw/r;
- let scale=Math.min(w/cw,h/ch);return {cw,ch,scale,gw:cw*scale,gh:ch*scale,vw:sw*scale,vh:sh*scale};
+ let scale; if(immersive){scale=Math.max(w/sw,h/sh)*z; const visibleW=w/scale,visibleH=h/scale; cw=Math.min(cw,visibleW,visibleH*r);ch=cw/r;}else{scale=Math.min(w/cw,h/ch);}return {cw,ch,scale,gw:cw*scale,gh:ch*scale,vw:sw*scale,vh:sh*scale};
 }
-function guide(){const w=preview.clientWidth,h=preview.clientHeight,sw=video.videoWidth,sh=video.videoHeight;const g=geometry152(w,h,sw,sh,+$('captureRatio').value,digitalZoom152);$('format15').textContent=labels[$('captureRatio').value]||'Original';if(!g)return;
+function guide(){const w=preview.clientWidth,h=preview.clientHeight,sw=video.videoWidth,sh=video.videoHeight;const g=geometry152(w,h,sw,sh,+$('captureRatio').value,digitalZoom152,full);$('format15').textContent=labels[$('captureRatio').value]||'Original';if(!g)return;
  Object.assign(video.style,{width:g.vw+'px',height:g.vh+'px',left:(w-g.vw)/2+'px',top:(h-g.vh)/2+'px',transform:'none'});
  Object.assign($('guide15').style,{width:g.gw+'px',height:g.gh+'px'});Object.assign($('grid15').style,{inset:'auto',width:g.gw+'px',height:g.gh+'px',left:(w-g.gw)/2+'px',top:(h-g.gh)/2+'px'});
 }
@@ -207,7 +207,7 @@ let digitalZoom152=1;
 
 const labels={'0':'Original','0.5625':'9:16','0.8':'4:5','1':'1:1','0.75':'3:4','1.7777778':'16:9','1.3333333':'4:3'};
 previewRatio3=guide;video.onloadedmetadata=guide;video.addEventListener('resize',guide);window.addEventListener('resize',guide);window.visualViewport?.addEventListener('resize',guide);if(typeof ResizeObserver!=='undefined')new ResizeObserver(guide).observe(preview);
-function view(){panel.classList.toggle('classic15',!full);$('view15').setAttribute('aria-pressed',String(full));$('grid15').hidden=!grid;requestAnimationFrame(guide);wake()}
+function view(){panel.classList.toggle('classic15',!full);$('view15').setAttribute('aria-pressed',String(full));$('view15').setAttribute('aria-label',full?'Ativar visualização clássica':'Ativar tela inteira');$('view15').title=full?'Visualização clássica':'Tela inteira';$('view15').innerHTML=full?'<svg viewBox="0 0 24 24"><path d="M9 4v5H4 M15 4v5h5 M20 15h-5v5 M4 15h5v5"/></svg>':'<svg viewBox="0 0 24 24"><path d="M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5"/></svg>';$('grid15').hidden=!grid;requestAnimationFrame(guide);wake()}
 $('view15').onclick=()=>{full=!full;save('kabul-camera-view',full?'full':'classic');view()};$('gridBtn15').onclick=()=>{grid=!grid;save('kabul-camera-grid',grid?'1':'0');$('grid15').hidden=!grid;$('gridBtn15').classList.toggle('active15',grid);wake()};
 for(const o of $('captureRatio').options){const b=document.createElement('button');b.textContent=labels[o.value];b.onclick=()=>{$('captureRatio').value=o.value;$('formats15').hidden=true;guide();wake()};$('formats15').append(b)}
 $('format15').onclick=()=>{$('formats15').hidden=!$('formats15').hidden;$('settingsPanel15').hidden=true;wake()};$('settings15').onclick=()=>{$('settingsPanel15').hidden=!$('settingsPanel15').hidden;$('formats15').hidden=true;wake()};
@@ -228,7 +228,7 @@ const distance=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY
 const oldShow=showScreen;showScreen=function(name){oldShow(name);document.body.classList.toggle('camera15',name==='captureScreen');if(name==='captureScreen'){device='';mode('photo');view();$('formats15').hidden=true;$('settingsPanel15').hidden=true;wake()}};
 $('back15').onclick=()=>showScreen(rollCapture?'analogScreen':'home');
 const oldPick=$('captureGallery').onclick;$('captureGallery').onclick=()=>{wake();$('file').value='';pendingRatio=null;$('file').click()};
-async function capture(){if(!video.videoWidth||screen!=='captureScreen')return;const t=document.createElement('canvas'),w=video.videoWidth,h=video.videoHeight,g=geometry152(preview.clientWidth,preview.clientHeight,w,h,+$('captureRatio').value,digitalZoom152);if(!g)throw Error('Visor indisponível');const sw=g.cw,sh=g.ch;t.width=Math.max(1,Math.round(sw));t.height=Math.max(1,Math.round(sh));t.getContext('2d').drawImage(video,(w-sw)/2,(h-sh)/2,sw,sh,0,0,t.width,t.height);const im=new Image();im.src=t.toDataURL('image/jpeg',.98);const m=$('captureMode').value,b=$('blur15').value;pendingRatio=$('captureRatio').value;closeCamera3();await im.decode();$('captureMode').value=m;accept3(im);if(m==='portrait'&&screen==='editorScreen'){$('portraitBlur').value=b;draw();remember(true)}}
+async function capture(){if(!video.videoWidth||screen!=='captureScreen')return;const t=document.createElement('canvas'),w=video.videoWidth,h=video.videoHeight,g=geometry152(preview.clientWidth,preview.clientHeight,w,h,+$('captureRatio').value,digitalZoom152,full);if(!g)throw Error('Visor indisponível');const sw=g.cw,sh=g.ch;t.width=Math.max(1,Math.round(sw));t.height=Math.max(1,Math.round(sh));t.getContext('2d').drawImage(video,(w-sw)/2,(h-sh)/2,sw,sh,0,0,t.width,t.height);const im=new Image();im.src=t.toDataURL('image/jpeg',.98);const m=$('captureMode').value,b=$('blur15').value;pendingRatio=$('captureRatio').value;closeCamera3();await im.decode();$('captureMode').value=m;accept3(im);if(m==='portrait'&&screen==='editorScreen'){$('portraitBlur').value=b;draw();remember(true)}}
 $('snap').onclick=()=>{if(busy||!video.videoWidth)return;busy=true;wake();let n=delay;function tick(){if(screen!=='captureScreen'){busy=false;return}if(n>0){notice3.textContent=String(n--);count=setTimeout(tick,1000)}else{notice3.textContent='';capture().catch(()=>{busy=false;notice3.textContent='Não foi possível capturar. Tente novamente.'})}}tick()};
 view();zoomButtons();
 })();
