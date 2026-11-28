@@ -106,7 +106,7 @@ const tool6=tool;tool=function(name){tool6(name);document.querySelectorAll('[dat
 const optic7=$('optic').oninput;$('optic').oninput=()=>{optic7();syncCamera7()};
 
 // Update lifecycle: only activate a new release after explicit approval.
-(()=>{const version='RC14', notice=$('updateNotice'), status=$('updateStatus');let reg, dismissed=false, applying=false, busy=false;
+(()=>{const version='RC14.1', notice=$('updateNotice'), status=$('updateStatus');let reg, dismissed=false, applying=false, busy=false;
 function offer(){if(reg?.waiting && !dismissed && screen==='home')notice.hidden=false;}
 function watch(w){if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed' && navigator.serviceWorker.controller){status.textContent='Nova atualização disponível.';offer();}});}
 async function check(manual=false){if(busy)return;busy=true;if(manual){dismissed=false;status.textContent='Verificando…';}try{if(!reg)throw Error('Atualização indisponível neste navegador.');await reg.update();if(reg.waiting){status.textContent='Nova atualização disponível.';offer();}else if(manual)status.textContent=reg.installing?'Preparando atualização…':'Você está usando a versão mais recente.';}catch(e){if(manual)status.textContent='Não foi possível verificar. Confira a conexão e tente novamente.';}finally{busy=false;}}
@@ -151,7 +151,7 @@ $('dumpSave').onclick=()=>{if(!dump.length)return;build3();let t=document.create
 $('save').onclick=()=>shareCopies11(true);$('share').onclick=()=>shareCopies11(false);$('copyDownload').onclick=downloadCopies11;for(const id of ['format','quality','jpegQuality'])$(id).addEventListener('change',prepareCopy11);$('closeSave').onclick=()=>{++copyEpoch11;copySources11=[];copyFiles11=[];$('actions').hidden=true;};
 
 // RC13: independent photo sessions and coalesced preview rendering.
-function resetSession12(){photoEpoch12++;thumbKey12='';observer12?.disconnect();resetCrop();original=false;second=null;for(const [id,val] of Object.entries({preset:'0',optic:'0',mix:'-1',strength:'100',frame:'none',caption:'',font:'script',fontSize:'3.5',ink:'#233b59',pen:'fountain',align:'center',textY:'96',angle:'0',spacing:'0',portraitBlur:'45'})){if(id==='preset')$(id).selectedIndex=0;else $(id).value=val;}for(const id of ['bold','italic','date','watermark13'])$(id).checked=false;$('val').textContent='100';classSelect.value='Original';artist14='Fine Art';onlyFav=false;edits=[];editAt=-1;}
+function resetSession12(){photoEpoch12++;thumbKey12='';observer12?.disconnect();resetCrop();original=false;second=null;for(const [id,val] of Object.entries({preset:'0',optic:'0',mix:'-1',strength:'100',frame:'none',caption:'',font:'script',fontSize:'3.5',ink:'#233b59',pen:'fountain',align:'center',textY:'96',angle:'0',spacing:'0',portraitBlur:'45'})){if(id==='preset')$(id).selectedIndex=0;else $(id).value=val;}for(const id of ['bold','italic','date','watermark13'])$(id).checked=false;$('val').textContent='100';classSelect.value='all';artist14='Fine Art';onlyFav=false;edits=[];editAt=-1;}
 const render12=draw;let frame12=0;draw=function(force,target,limit){if(target||force)return render12(force,target||c,limit);if(frame12)return;frame12=requestAnimationFrame(()=>{frame12=0;if(source)render12(false,c,960);});};
 $('swap').onclick=()=>{if(editAt>0&&!confirm('Descartar alterações desta fotografia?'))return;pendingRatio=null;$('captureMode').value='photo';pick3(false);};
 
@@ -162,10 +162,10 @@ $('watermark13').addEventListener('change',()=>{original=false;draw();remember()
 
 // RC14 collection navigation. Stable legacy preset indices; camera keys are separate.
 var ready14=false,artist14='Fine Art';
-const order14=['Original','fav6','Classic Cameras','Film Stock','Instant Photography','Time Machine','Cinema','Television','Artists','Art Studio','Experimental'];
+const order14=['all','fav6','Classic Cameras','Film Stock','Instant Photography','Time Machine','Cinema','Television','Artists','Art Studio','Experimental'];
 filterClasses[0]='Original';for(const i of [5,12,13])filterClasses[i]='Television';
-const classFor14=i=>['Fine Art','Brazilian Heritage'].includes(filterClasses[i])?'Artists':filterClasses[i]||'Original';
-classSelect.replaceChildren(...order14.map(n=>new Option(n==='fav6'?'Favorites':n,n)));classSelect.value='Original';
+const classFor14=i=>['Fine Art','Brazilian Heritage'].includes(filterClasses[i])?'Artists':filterClasses[i]==='Original'?'all':filterClasses[i]||'all';
+classSelect.replaceChildren(...order14.map(n=>new Option(n==='fav6'?'Favorites':n==='all'?'All':n,n)));classSelect.value='all';
 const sub14=document.createElement('div');sub14.id='sub14';cats9.after(sub14);
 let cameraFav14=[];try{cameraFav14=JSON.parse(localStorage.getItem('kabul-camera-favorites')||'[]');if(!Array.isArray(cameraFav14))cameraFav14=[];}catch{}
 if(!Array.isArray(favorites))favorites=[];favorites=favorites.filter(i=>Number.isInteger(i)&&i>0&&i<$('preset').options.length);
@@ -178,9 +178,11 @@ function renderCollection14(){const box=$('filterThumbs'),name=classSelect.value
 if(key===thumbKey12){for(const b of box.children)if(b.item12)b.classList.toggle('active6',active(b.item12));favLabel();return;}
 thumbKey12=key;observer12?.disconnect();box.replaceChildren();$('cameraPanel').hidden=true;box.hidden=false;categories9();sub14.replaceChildren();sub14.hidden=name!=='Artists';if(name==='Artists')for(const n of ['Fine Art','Brazilian Heritage']){let b=document.createElement('button');b.textContent=n;b.classList.toggle('active6',n===artist14);b.onclick=()=>{artist14=n;thumbs()};sub14.append(b);}
 const orig={i:0,optic:'0',label:'Original'},cams=Array.from($('optic').options).filter(o=>o.value!=='0').map(o=>({i:0,optic:o.value,label:o.text.split(' · ')[0]})),presets=Array.from($('preset').options).map((o,i)=>({i,optic:'0',label:o.text})).filter(x=>x.i>0);
-let items=name==='Original'?[]:name==='Classic Cameras'?cams:name==='fav6'?[...cams,...presets].filter(isFav14):presets.filter(x=>filterClasses[x.i]===(name==='Artists'?artist14:name));
-if(name==='Film Stock'||name==='Artists')items.sort((a,b)=>a.label.localeCompare(b.label,'en'));
-if(name==='Time Machine'){const rank=[57,1,25,2,58,3,59,60,62,63,61,14,15,16,17,18,19];items.sort((a,b)=>rank.indexOf(a.i)-rank.indexOf(b.i));}
+function group141(group,artist=artist14){
+let list=group==='Classic Cameras'?cams.slice():presets.filter(x=>filterClasses[x.i]===(group==='Artists'?artist:group));
+if(group==='Film Stock'||group==='Artists')list.sort((a,b)=>a.label.localeCompare(b.label,'en'));
+if(group==='Time Machine'){const rank=[57,1,25,2,58,3,59,60,62,63,61,14,15,16,17,18,19];const r=i=>rank.includes(i)?rank.indexOf(i):rank.length+i;list.sort((a,b)=>r(a.i)-r(b.i));}return list;}
+let items=name==='all'?order14.slice(2).flatMap(group=>group==='Artists'?[...group141(group,'Fine Art'),...group141(group,'Brazilian Heritage')]:group141(group)):name==='fav6'?[...cams,...presets].filter(isFav14):group141(name);
 items=[orig,...items];if(name==='fav6'&&items.length===1){let msg=document.createElement('span');msg.textContent='Toque no coração para adicionar filtros.';box.append(msg);}
 observer12=new IntersectionObserver(entries=>{for(const e of entries){if(!e.isIntersecting||key!==thumbKey12)continue;let b=e.target;observer12.unobserve(b);if(source)preview9(b.firstChild,b.item12.i,b.item12.optic);}}, {root:box,rootMargin:'80px'});
 for(const item of items){let b=document.createElement('button'),cv=document.createElement('canvas'),label=document.createElement('span');cv.width=96;cv.height=72;label.textContent=item.label+(isFav14(item)?' ♥':'');b.append(cv,label);b.item12=item;b.classList.toggle('active6',active(item));b.onclick=()=>{$('preset').selectedIndex=item.i;$('optic').value=item.optic;original=false;info();draw();remember();thumbs();};box.append(b);observer12.observe(b);}box.scrollLeft=0;favLabel();}
