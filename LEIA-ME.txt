@@ -1,2 +1,2 @@
-KABUL RC14.1 — Collection Edition
+KABUL RC15 — Universal Camera Experience
 Substitua os arquivos da publicação GitHub Pages. Preserve o mesmo endereço para manter favoritos locais.
