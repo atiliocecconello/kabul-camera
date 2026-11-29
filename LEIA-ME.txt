@@ -1,4 +1,4 @@
-KABUL RC18.2 — Informações e atualização
+KABUL RC19 — Informações e atualização
 Corrige painel de informações, versão exibida e cache. Preserva correções RC18.1.
 
 KABUL RC17.2.2 — Creative Studio / Limites de fotos
@@ -22,3 +22,7 @@ Não homologado em iPhone/Samsung físicos; efeitos ópticos e artísticos são 
 PUBLIC e DEVELOPER têm o mesmo código. Atualize o GitHub Pages e use Verificar atualização.
 
 RC18.1 — Camera Stability: abertura serializada, reutilização da sessão ativa, pausa em segundo plano e recuperação manual. A permissão persistente depende do iOS.
+
+RC19: visor sem estiramento, retrato simulado por desfoque radial, opção de câmera do telefone. Permissão do visor depende do iOS.
+
+RC19: câmera imersiva 4:3/FULL, confirmação Refazer/Aprovar, sessão reutilizada durante revisão, fallback nativo.
