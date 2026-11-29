@@ -5,3 +5,5 @@ Limites: grade 6, livre 8, Cinema/Polaroid/Photo Booth 4, Film Roll/Scrapbook/Ed
 RC17.3: Free Carousel 4–6 páginas, visão geral e prévia, novo ícone.
 
 RC17.3.1: restauração exclusiva do ícone anterior e atualização do cache.
+
+RC17.3.2: redimensionamento independente por alças, proporções e recorte individual no Creative Studio.
