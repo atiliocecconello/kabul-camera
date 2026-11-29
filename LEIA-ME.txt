@@ -1,3 +1,4 @@
+RC19.2: corrige precedência CSS do visor imersivo; 4:3 com máscara e FULL sem máscara. Teste em aparelho pendente.
 KABUL RC19 — Informações e atualização
 Corrige painel de informações, versão exibida e cache. Preserva correções RC18.1.
 
@@ -26,3 +27,6 @@ RC18.1 — Camera Stability: abertura serializada, reutilização da sessão ati
 RC19: visor sem estiramento, retrato simulado por desfoque radial, opção de câmera do telefone. Permissão do visor depende do iOS.
 
 RC19: câmera imersiva 4:3/FULL, confirmação Refazer/Aprovar, sessão reutilizada durante revisão, fallback nativo.
+
+RC19.2 — Camera & Live Styles (candidata a testes)
+Painel de ajustes, sete formatos, zoom digital 1–4x e pinça, oito estilos vinculados aos filtros existentes, grade, temporizador e lanterna quando suportada. Prévia de efeitos reduzida para 360 px a até 8 fps; imagem capturada sem efeito permanente, ajustes transferidos ao editor. Permissões dependem do sistema. Captura pela câmera do telefone permanece alternativa e pode não respeitar o enquadramento selecionado. Testes em aparelhos reais pendentes.
