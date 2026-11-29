@@ -3,3 +3,5 @@ Substitua os arquivos no mesmo GitHub Pages. Não limpe os dados locais. Salve f
 Limites: grade 6, livre 8, Cinema/Polaroid/Photo Booth 4, Film Roll/Scrapbook/Editorial/Contact Sheet 6, carrossel e Photo Dump 10.
 
 RC17.3: Free Carousel 4–6 páginas, visão geral e prévia, novo ícone.
+
+RC17.3.1: restauração exclusiva do ícone anterior e atualização do cache.

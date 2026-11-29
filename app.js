@@ -106,7 +106,7 @@ const tool6=tool;tool=function(name){tool6(name);document.querySelectorAll('[dat
 const optic7=$('optic').oninput;$('optic').oninput=()=>{optic7();syncCamera7()};
 
 // Update lifecycle: only activate a new release after explicit approval.
-(()=>{const version='RC17.3', notice=$('updateNotice'), status=$('updateStatus');let reg, dismissed=false, applying=false, busy=false;
+(()=>{const version='RC17.3.1', notice=$('updateNotice'), status=$('updateStatus');let reg, dismissed=false, applying=false, busy=false;
 function offer(){if(reg?.waiting && !dismissed && screen==='home')notice.hidden=false;}
 function watch(w){if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed' && navigator.serviceWorker.controller){status.textContent='Nova atualização disponível.';offer();}});}
 async function check(manual=false){if(busy)return;busy=true;if(manual){dismissed=false;status.textContent='Verificando…';}try{if(!reg)throw Error('Atualização indisponível neste navegador.');await reg.update();if(reg.waiting){status.textContent='Nova atualização disponível.';offer();}else if(manual)status.textContent=reg.installing?'Preparando atualização…':'Você está usando a versão mais recente.';}catch(e){if(manual)status.textContent='Não foi possível verificar. Confira a conexão e tente novamente.';}finally{busy=false;}}
