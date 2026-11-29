@@ -10,4 +10,10 @@ RC17.6: redimensionamento independente por alças, proporções e recorte indivi
 
 RC17.6 — Oriental Collection: 16 filtros KABUL autorais, nomes em árabe, curvas tonais, textura e granulação. IDs anteriores preservados.
 
-RC17.7.2 — Interface Refinement: controles contínuos nativos, margens laterais, cursor circular, preenchimento dourado e valores em tempo real. Creative Studio atualiza durante o arraste.
+RC18 — Interface Refinement: controles contínuos nativos, margens laterais, cursor circular, preenchimento dourado e valores em tempo real. Creative Studio atualiza durante o arraste.
+
+RC18 — Cinematic Edition (pré-homologação)
+198 receitas de filtros + Original; 42 novas receitas; 25 ajustes universais.
+Testes: sintaxe JS, renderização comparativa sintética e resposta dos controles em Chromium.
+Não homologado em iPhone/Samsung físicos; efeitos ópticos e artísticos são aproximações digitais.
+PUBLIC e DEVELOPER têm o mesmo código. Atualize o GitHub Pages e use Verificar atualização.
