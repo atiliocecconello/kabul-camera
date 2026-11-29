@@ -1,2 +1,3 @@
-KABUL RC16.4 — Smart Install
-Substitua os arquivos no mesmo GitHub Pages. Não limpe os dados locais. Salve fotos e rolos em andamento antes de atualizar. Assistente de instalação visível no navegador e oculto no modo instalado.
+KABUL RC17.1 — Creative Studio / Limites de fotos
+Substitua os arquivos no mesmo GitHub Pages. Não limpe os dados locais. Salve fotos e rolos em andamento antes de atualizar.
+Limites: grade 6, livre 8, Cinema/Polaroid/Photo Booth 4, Film Roll/Scrapbook/Editorial/Contact Sheet 6, carrossel e Photo Dump 10.
