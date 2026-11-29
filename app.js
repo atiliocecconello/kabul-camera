@@ -106,7 +106,8 @@ const tool6=tool;tool=function(name){tool6(name);document.querySelectorAll('[dat
 const optic7=$('optic').oninput;$('optic').oninput=()=>{optic7();syncCamera7()};
 
 // Update lifecycle: only activate a new release after explicit approval.
-(()=>{const version='RC18', notice=$('updateNotice'), status=$('updateStatus');let reg, dismissed=false, applying=false, busy=false;
+(()=>{const version='RC18.2', notice=$('updateNotice'), status=$('updateStatus');let reg, dismissed=false, applying=false, busy=false;
+$('installedVersion').textContent='Versão instalada: '+version;
 function offer(){if(reg?.waiting && !dismissed && screen==='home')notice.hidden=false;}
 function watch(w){if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed' && navigator.serviceWorker.controller){status.textContent='Nova atualização disponível.';offer();}});}
 async function check(manual=false){if(busy)return;busy=true;if(manual){dismissed=false;status.textContent='Verificando…';}try{if(!reg)throw Error('Atualização indisponível neste navegador.');await reg.update();if(reg.waiting){status.textContent='Nova atualização disponível.';offer();}else if(manual)status.textContent=reg.installing?'Preparando atualização…':'Você está usando a versão mais recente.';}catch(e){if(manual)status.textContent='Não foi possível verificar. Confira a conexão e tente novamente.';}finally{busy=false;}}
@@ -251,7 +252,38 @@ function zoomButtons(){let box=$('zoom15');box.replaceChildren();for(const z of 
 $('flash15').onclick=async()=>{const on=!track?.getSettings().torch;if(await apply('torch',on))$('flash15').classList.toggle('active15',on);wake()};$('exposure15').oninput=()=>{apply('exposureCompensation',+$('exposure15').value);wake()};
 async function capabilities(){track=video.srcObject?.getVideoTracks()[0];cap=track?.getCapabilities?.()||{};$('flash15').hidden=!cap.torch;$('flash15').classList.remove('active15');$('exposureLabel15').hidden=!cap.exposureCompensation;if(cap.exposureCompensation){const r=cap.exposureCompensation,e=$('exposure15');e.min=r.min;e.max=r.max;e.step=r.step||.1;e.value=track.getSettings().exposureCompensation||0}let list=[];try{list=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput'&&d.deviceId&&d.label)}catch{}if(screen!=='captureScreen')return;let sel=$('lens15');sel.replaceChildren();for(const d of list)sel.add(new Option(d.label,d.deviceId));sel.value=track?.getSettings().deviceId||'';$('lensLabel15').hidden=list.length<2;zoom=1;digitalZoom152=1;zoomButtons();guide()}
 const closeOld=closeCamera3;closeCamera3=function(){clearTimeout(idle);clearTimeout(count);busy=false;track=null;cap={};closeOld()};
-camera3=async function(){closeCamera3();const token=cameraEpoch;$('snap').disabled=true;$('nativeBtn').hidden=true;notice3.textContent='Abrindo câmera…';$('flash15').hidden=true;$('exposureLabel15').hidden=true;$('lensLabel15').hidden=true;try{const st=await navigator.mediaDevices.getUserMedia({audio:false,video:{...(device?{deviceId:{exact:device}}:{facingMode:{ideal:$('facing').value}}),width:{ideal:4032},height:{ideal:3024}}});if(token!==cameraEpoch||screen!=='captureScreen'){st.getTracks().forEach(t=>t.stop());return}video.srcObject=st;await video.play();if(token!==cameraEpoch)return;notice3.textContent='';$('snap').disabled=false;await capabilities();wake()}catch(e){if(token===cameraEpoch){notice3.textContent='Câmera indisponível. Permita o acesso ou use a câmera do telefone.';$('nativeBtn').hidden=false}}};
+// RC18.1: serialize camera requests and reuse a live stream for the same lens.
+let opening18=null, activeKey18='', desired18=null;
+const key18=()=>device?'device:'+device:'facing:'+$('facing').value;
+const live18=()=>video.srcObject?.getVideoTracks().some(t=>t.readyState==='live');
+const stop18=closeCamera3;
+closeCamera3=function(){desired18=null;activeKey18='';stop18();$('snap').disabled=true;};
+function fallback18(message){notice3.textContent=message;$('snap').disabled=true;$('nativeBtn').hidden=false;}
+camera3=function(){
+ if(screen!=='captureScreen'||document.hidden)return Promise.resolve();
+ const key=key18();desired18=key;
+ if(opening18)return opening18;
+ if(live18()&&activeKey18===key){$('snap').disabled=false;wake();return Promise.resolve();}
+ stop18();const token=cameraEpoch;const requestedDevice=device, facing=$('facing').value;
+ $('snap').disabled=true;$('nativeBtn').hidden=false;notice3.textContent='Abrindo câmera…';
+ $('flash15').hidden=true;$('exposureLabel15').hidden=true;$('lensLabel15').hidden=true;
+ opening18=(async()=>{let st;try{
+  st=await navigator.mediaDevices.getUserMedia({audio:false,video:{...(requestedDevice?{deviceId:{exact:requestedDevice}}:{facingMode:{ideal:facing}}),width:{ideal:4032},height:{ideal:3024}}});
+  if(token!==cameraEpoch||screen!=='captureScreen'||document.hidden||desired18!==key){st.getTracks().forEach(t=>t.stop());return;}
+  video.srcObject=st;await video.play();
+  if(token!==cameraEpoch||screen!=='captureScreen'||document.hidden||desired18!==key){st.getTracks().forEach(t=>t.stop());if(video.srcObject===st)video.srcObject=null;return;}
+  activeKey18=key;notice3.textContent='';$('snap').disabled=false;$('nativeBtn').hidden=true;
+  for(const t of st.getVideoTracks())t.addEventListener('ended',()=>{if(video.srcObject===st){closeCamera3();fallback18('Sessão encerrada. Toque em Reabrir câmera ou use a câmera do telefone.');}});
+  await capabilities();if(token===cameraEpoch)wake();
+ }catch(e){if(st){st.getTracks().forEach(t=>t.stop());if(video.srcObject===st)video.srcObject=null;}if(token===cameraEpoch&&screen==='captureScreen')fallback18(e?.name==='NotAllowedError'?'Acesso não autorizado. Use a câmera do telefone ou reabra a câmera.':'Câmera indisponível. Tente reabrir ou use a câmera do telefone.');}
+ })().finally(()=>{opening18=null;if(desired18&&screen==='captureScreen'&&!document.hidden&&(desired18!==key||token!==cameraEpoch))camera3();});
+ return opening18;
+};
+const retry18=document.createElement('button');retry18.id='retryCamera18';retry18.textContent='Reabrir câmera';retry18.hidden=true;retry18.onclick=()=>{retry18.hidden=true;camera3();};$('nativeBtn').after(retry18);
+new MutationObserver(()=>{retry18.hidden=$('nativeBtn').hidden||notice3.textContent==='Abrindo câmera…';}).observe(notice3,{childList:true,characterData:true,subtree:true});
+function suspend18(){if(screen==='captureScreen'){closeCamera3();fallback18('Câmera pausada. Toque em Reabrir câmera para continuar.');}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend18();});window.addEventListener('pagehide',suspend18);
+
 $('lens15').onchange=()=>{device=$('lens15').value;camera3()};$('flip15').onclick=()=>{device='';$('facing').value=$('facing').value==='user'?'environment':'user';camera3()};$('facing').onchange=camera3;
 preview.addEventListener('pointerdown',e=>{wake();if(e.pointerType==='touch')return;focus(e.clientX,e.clientY)});function focus(x,y){let r=preview.getBoundingClientRect(),f=$('focus15');f.style.left=x-r.left+'px';f.style.top=y-r.top+'px';f.hidden=false;clearTimeout(focusTimer);focusTimer=setTimeout(()=>f.hidden=true,1000);if(cap.pointsOfInterest)apply('pointsOfInterest',[{x:(x-r.left)/r.width,y:(y-r.top)/r.height}]);if(cap.focusMode?.includes('single-shot'))apply('focusMode','single-shot')}
 const distance=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);preview.addEventListener('touchstart',e=>{wake();if(e.touches.length===2){pinch=distance(e.touches);baseZoom=zoom}else if(e.touches.length===1)focus(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});preview.addEventListener('touchmove',e=>{if(e.touches.length===2&&pinch){e.preventDefault();setZoom(baseZoom*distance(e.touches)/pinch)}},{passive:false});preview.addEventListener('touchend',()=>pinch=0);

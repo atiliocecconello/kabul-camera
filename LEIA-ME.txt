@@ -1,3 +1,6 @@
+KABUL RC18.2 — Informações e atualização
+Corrige painel de informações, versão exibida e cache. Preserva correções RC18.1.
+
 KABUL RC17.2.2 — Creative Studio / Limites de fotos
 Substitua os arquivos no mesmo GitHub Pages. Não limpe os dados locais. Salve fotos e rolos em andamento antes de atualizar.
 Limites: grade 6, livre 8, Cinema/Polaroid/Photo Booth 4, Film Roll/Scrapbook/Editorial/Contact Sheet 6, carrossel e Photo Dump 10.
@@ -17,3 +20,5 @@ RC18 — Cinematic Edition (pré-homologação)
 Testes: sintaxe JS, renderização comparativa sintética e resposta dos controles em Chromium.
 Não homologado em iPhone/Samsung físicos; efeitos ópticos e artísticos são aproximações digitais.
 PUBLIC e DEVELOPER têm o mesmo código. Atualize o GitHub Pages e use Verificar atualização.
+
+RC18.1 — Camera Stability: abertura serializada, reutilização da sessão ativa, pausa em segundo plano e recuperação manual. A permissão persistente depende do iOS.
