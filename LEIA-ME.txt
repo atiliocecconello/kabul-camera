@@ -1,3 +1,5 @@
 KABUL RC17.2.2 — Creative Studio / Limites de fotos
 Substitua os arquivos no mesmo GitHub Pages. Não limpe os dados locais. Salve fotos e rolos em andamento antes de atualizar.
 Limites: grade 6, livre 8, Cinema/Polaroid/Photo Booth 4, Film Roll/Scrapbook/Editorial/Contact Sheet 6, carrossel e Photo Dump 10.
+
+RC17.3: Free Carousel 4–6 páginas, visão geral e prévia, novo ícone.
