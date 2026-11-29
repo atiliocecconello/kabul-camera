@@ -10,4 +10,4 @@ RC17.6: redimensionamento independente por alças, proporções e recorte indivi
 
 RC17.6 — Oriental Collection: 16 filtros KABUL autorais, nomes em árabe, curvas tonais, textura e granulação. IDs anteriores preservados.
 
-RC17.7.1 — Interface Refinement: controles contínuos nativos, margens laterais, cursor circular, preenchimento dourado e valores em tempo real. Creative Studio atualiza durante o arraste.
+RC17.7.2 — Interface Refinement: controles contínuos nativos, margens laterais, cursor circular, preenchimento dourado e valores em tempo real. Creative Studio atualiza durante o arraste.
