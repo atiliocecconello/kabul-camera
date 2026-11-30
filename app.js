@@ -106,7 +106,7 @@ const tool6=tool;tool=function(name){tool6(name);document.querySelectorAll('[dat
 const optic7=$('optic').oninput;$('optic').oninput=()=>{optic7();syncCamera7()};
 
 // Update lifecycle: only activate a new release after explicit approval.
-(()=>{const version='RC21.2', notice=$('updateNotice'), status=$('updateStatus');let reg, dismissed=false, applying=false, busy=false;
+(()=>{const version='RC21.3', notice=$('updateNotice'), status=$('updateStatus');let reg, dismissed=false, applying=false, busy=false;
 $('installedVersion').textContent='Versão instalada: '+version;
 function offer(){if(reg?.waiting && !dismissed && screen==='home')notice.hidden=false;}
 function watch(w){if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed' && navigator.serviceWorker.controller){status.textContent='Nova atualização disponível.';offer();}});}
@@ -332,3 +332,19 @@ for(const id of ids18){$(id).addEventListener('input',()=>{original=false;draw()
 for(const b of document.querySelectorAll('[data-g18]'))b.onclick=()=>{for(const p of document.querySelectorAll('[data-panel18]'))p.hidden=p.dataset.panel18!==b.dataset.g18;for(const x of document.querySelectorAll('[data-g18]'))x.classList.toggle('active6',x===b)};
 $('reset18').onclick=()=>{ids18.forEach(id=>{$(id).value=0;$(id).dispatchEvent(new Event('input',{bubbles:true}))});original=false;draw();remember()};
 $('reset').addEventListener('click',()=>{ids18.forEach(id=>$(id).value=0);remember()});
+
+// RC21.3: open the editor before requesting a photo.
+(()=>{
+ const empty=document.createElement('div');empty.id='emptyEditor213';empty.hidden=true;
+ empty.innerHTML='<span aria-hidden="true" style="font-size:42px;color:#d4b581">＋</span><strong>Sua próxima criação</strong><span>Escolha uma fotografia para começar.</span><button type="button" id="addPhoto213">Adicionar foto</button>';
+ $('editorPreview').append(empty);
+ const controls=[$('swap'),$('undoEdit'),$('redoEdit'),$('openSave'),...document.querySelectorAll('#editTools button')];
+ const priorDisabled=new Map();
+ function sync(){const blank=screen==='editorScreen'&&!source&&!live;document.body.classList.toggle('emptyEditor213',blank);empty.hidden=!blank;
+ if(blank){for(const b of controls){if(!priorDisabled.has(b))priorDisabled.set(b,b.disabled);b.disabled=true;}}
+ else{for(const [b,d] of priorDisabled)b.disabled=d;priorDisabled.clear();}}
+ const previous=showScreen;showScreen=function(name){previous(name);sync();};
+ $('homeGallery').onclick=()=>{if(source&&editAt>0&&!confirm('Descartar alterações desta fotografia?'))return;rollCapture=false;pendingRatio=null;$('mode').value='quick';$('captureMode').value='photo';source=null;resetSession12();closeExport();c.getContext('2d').clearRect(0,0,c.width,c.height);showScreen('editorScreen');};
+ $('addPhoto213').onclick=()=>{pendingRatio=null;$('captureMode').value='photo';pick3(false);};
+ $('homeGallery').querySelector('small')?.replaceChildren('Abra o editor e adicione uma foto');
+})();

@@ -36,3 +36,5 @@ Painel de ajustes, sete formatos, zoom digital 1–4x e pinça, oito estilos vin
 RC21.2 — Storytelling: 12 coleções, 48 modelos programáticos e criação livre. Até 6 fotos; edição estática com motor Creative Studio. Testes em aparelho pendentes. Motion e Smart Composition reservados para versões posteriores.
 
 RC21.2 — J.Cecc: quatro filtros inspirados nas obras de João Cecconello, em Artists > Brazilian Heritage. Processamento local com pinceladas direcionais, pigmentos e textura procedural.
+
+RC21.3 — Editor abre vazio; Adicionar foto abre a galeria sob demanda.
