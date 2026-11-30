@@ -1,3 +1,5 @@
+RC20 — Smart Install e Lightweight: convite inicial após onboarding, preferências de prévia e transparência, estimativa de armazenamento, limpeza de caches antigos e estado offline. Storytelling reservado à RC21. Teste em aparelhos pendente.
+
 RC19.2: corrige precedência CSS do visor imersivo; 4:3 com máscara e FULL sem máscara. Teste em aparelho pendente.
 KABUL RC19 — Informações e atualização
 Corrige painel de informações, versão exibida e cache. Preserva correções RC18.1.
