@@ -37,4 +37,8 @@ RC21.2 — Storytelling: 12 coleções, 48 modelos programáticos e criação li
 
 RC21.2 — J.Cecc: quatro filtros inspirados nas obras de João Cecconello, em Artists > Brazilian Heritage. Processamento local com pinceladas direcionais, pigmentos e textura procedural.
 
-RC21.3 — Editor abre vazio; Adicionar foto abre a galeria sob demanda.
+RC21.5 — Editor abre vazio; Adicionar foto abre a galeria sob demanda.
+
+RC21.5 — Molduras proporcionais internas, sete estilos, espessura geral e individual de 0 a 40% do menor lado.
+
+RC21.5 — Newspaper e Magazine: manchete, subtítulo e cor do texto individuais; decoração vetorial local.

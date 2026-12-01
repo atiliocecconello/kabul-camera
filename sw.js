@@ -1,4 +1,4 @@
-const C='kabul-v14-mobile-rc213';const ASSETS=['./','./index.html','./app.js','./rc20.js','./story21.js','./LICENSE','./PRIVACY.txt','./TERMS.txt','./manifest.webmanifest','./icon.png','./icon-192.png','./icon-180.png','./heritage.jpg','./heritage-mobile.jpg','./studio-0.jpg','./studio-1.jpg','./studio-2.jpg','./studio-3.jpg','./studio-4.jpg','./studio-5.jpg'];
+const C='kabul-v14-mobile-rc215';const ASSETS=['./','./index.html','./app.js','./rc20.js','./story21.js','./LICENSE','./PRIVACY.txt','./TERMS.txt','./manifest.webmanifest','./icon.png','./icon-192.png','./icon-180.png','./heritage.jpg','./heritage-mobile.jpg','./studio-0.jpg','./studio-1.jpg','./studio-2.jpg','./studio-3.jpg','./studio-4.jpg','./studio-5.jpg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(ASSETS.map(a=>new Request(a,{cache:'reload'}))))));
 self.addEventListener('message',e=>{if(e.data?.type==='SKIP_WAITING')self.skipWaiting();});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('kabul-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
